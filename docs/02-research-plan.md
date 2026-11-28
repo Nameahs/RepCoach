@@ -67,6 +67,7 @@ Ask about past behavior before showing ideas. Don't pitch the app until the last
 **Track branch, only if they run track (4 min) (RQ5)**
 11. Describe your last track workout. Who decided the reps, rest, and pace?
 12. What's the hardest part of doing a track session alone?
+12b. *Sprinters only:* How do you know if you're getting faster? How do you decide how long to rest between reps?
 
 **Intervals and audio (4 min) (RQ6)**
 13. During your last interval or speed workout, how did you know when to start and stop each rep?
