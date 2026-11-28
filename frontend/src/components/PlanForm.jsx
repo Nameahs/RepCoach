@@ -24,39 +24,39 @@ export default function PlanForm({ section, busy, onSubmit }) {
   }
 
   return (
-    <form className="card plan-form" onSubmit={submit}>
+    <form onSubmit={submit}>
       <div className="row">
-        <label>Event
+        <label className="field"><span className="label">Event</span>
           <select value={event} onChange={(e) => setEvent(e.target.value)}>
-            {section.events.map((ev) => <option key={ev} value={ev}>{ev}</option>)}
+            {section.events.map((ev) => <option key={ev} value={ev}>{ev === "5k" ? "5K" : ev === "mile" ? "Mile" : `${ev}m`}</option>)}
           </select>
         </label>
-        <label>Level
+        <label className="field"><span className="label">Level</span>
           <select value={level} onChange={(e) => setLevel(e.target.value)}>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
             <option value="advanced">Advanced</option>
           </select>
         </label>
-        <label>Days per week
+        <label className="field"><span className="label">Days / week</span>
           <select value={days} onChange={(e) => setDays(Number(e.target.value))}>
             {[3, 4, 5, 6].map((d) => <option key={d} value={d}>{d}</option>)}
           </select>
         </label>
       </div>
       <div className="row">
-        <label>Recent {event} time (optional)
-          <input value={recent} onChange={(e) => setRecent(e.target.value)} placeholder={info.timeHint} />
+        <label className="field"><span className="label">Recent time (optional)</span>
+          <input inputMode="decimal" value={recent} onChange={(e) => setRecent(e.target.value)} placeholder={info.timeHint} />
         </label>
-        <label>Race date (optional)
+        <label className="field"><span className="label">Race date (optional)</span>
           <input type="date" value={raceDate} onChange={(e) => setRaceDate(e.target.value)} />
         </label>
       </div>
       {section.id === "5k_mile" && raceDate === info.defaultRaceDate && (
-        <p className="muted small">Race date set to the Longhorn Run (April 17, 2027). Clear it if you're not running it.</p>
+        <p className="hint">Set to the Longhorn Run, April 17, 2027. Clear it if you're not racing.</p>
       )}
       {error && <p className="error">{error}</p>}
-      <button className="primary" disabled={busy}>{busy ? "Building your week..." : "Get this week's plan"}</button>
+      <button className="btn btn-block" disabled={busy}>{busy ? "Building your week..." : "Get this week's plan"}</button>
     </form>
   );
 }

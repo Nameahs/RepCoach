@@ -107,7 +107,7 @@ Add an optional email field for beta invites.
 
 ## Decision rules (set before research, so results can't be bent to fit)
 
-- **Voice on by default in beta** only if at least 4 of 10 interviewees both run intervals with earbuds and describe a real problem knowing when to start, stop, or what pace to hold, and the survey's Q10 average is 3.5 or higher. Otherwise voice ships behind the flag, off by default.
+- **Voice-first home (updated):** voice ships as the home screen in beta as a deliberate bet (see `04-rice-and-roadmap.md`). Research no longer decides the default; it shapes the voice coach. If fewer than 4 of 12 interviewees run intervals with earbuds, or the survey's Q10 average is below 3, treat that as an early warning and check the A/B result first in R2.
 - **Strava in v1** only if at least half of interviewees already use Strava. Otherwise manual logging is the main path and Strava moves to release 2.
 - **All three sections ship at equal depth.** Research decides what each section's plan emphasizes, not whether it exists. If 3 or more of the 4 interviewees in a segment name the same top pain, that pain drives that section's first feature.
 

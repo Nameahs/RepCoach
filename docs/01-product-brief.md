@@ -44,6 +44,7 @@ Students who train alone pull workouts from social media, generic apps, or what 
 
 | Risk | Why it matters | Mitigation |
 |---|---|---|
+| Voice-first bet | Voice is the home screen even though research hasn't confirmed demand and RICE ranks it low. Browser speech recognition also doesn't work in Firefox, and in Chrome audio is processed on a server. | Typing works everywhere, a flag turns voice off, a privacy note shows on first mic use, and an A/B test against a typing-only home decides R2. |
 | Strava terms | Strava's API agreement prohibits using API data in AI models, limits display of a user's data to that user, and since June 2026 requires Standard-tier developers to hold a paid Strava subscription. | Strava runs never go to OpenAI; they only feed the rule-based adjuster. Manual logging is a first-class path. Demo mode is the default. Confirm tier and cost before beta. |
 | Injury | A bad plan can cause overuse injuries. | Cap weekly volume increases in code, show a "not medical advice" note, and let users flag pain, which cuts load and suggests seeing a clinician. |
 | Scope | All three sections get equal depth, which triples planner work for a solo builder. Sprint training is also built differently (speed, rest, and volume of quality reps rather than weekly mileage). | Share one plan engine with a per-section config, so each section is a data file plus a few rules, not a separate system. Recruit equally across segments so no section is designed on guesses. |
@@ -53,7 +54,7 @@ Students who train alone pull workouts from social media, generic apps, or what 
 
 ## Open questions for research
 
-See `02-research-plan.md`. The voice question (H5) decides whether voice cues ship on by default.
+See `02-research-plan.md`. Voice-first is now a deliberate bet: the voice coach is the home screen in beta, and an A/B test against a typing-only home decides whether it stays (see `04-rice-and-roadmap.md`).
 
 ## Sources
 

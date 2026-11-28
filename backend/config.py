@@ -21,8 +21,9 @@ class Config:
     STRAVA_CLIENT_SECRET = os.getenv("STRAVA_CLIENT_SECRET", "")
     # Comma-separated list of frontend origins allowed to call the API.
     CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")
-    # Feature flags. Voice stays off until research supports it (see docs/).
-    FEATURE_VOICE_CUES = os.getenv("FEATURE_VOICE_CUES", "false").lower() == "true"
+    # Feature flag for the voice coach (speech in and out). On by default: voice-first is a
+    # deliberate bet, tested against a typing-only home (see docs/04-rice-and-roadmap.md).
+    FEATURE_VOICE_CUES = os.getenv("FEATURE_VOICE_CUES", "true").lower() == "true"
 
 
 def planner_mode(config):

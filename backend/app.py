@@ -3,6 +3,7 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 
 from auth import auth_bp
+from coach import coach_bp
 from config import Config, planner_mode, strava_mode
 from db import init_db
 from planner.sections import SECTIONS
@@ -19,6 +20,7 @@ def create_app(config_object=Config):
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(plans_bp, url_prefix="/api/plans")
     app.register_blueprint(runs_bp, url_prefix="/api/runs")
+    app.register_blueprint(coach_bp, url_prefix="/api/coach")
 
     @app.get("/api/health")
     def health():

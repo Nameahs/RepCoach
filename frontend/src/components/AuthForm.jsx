@@ -24,16 +24,25 @@ export default function AuthForm({ onAuthed }) {
   }
 
   return (
-    <form className="card auth" onSubmit={submit}>
-      <h2>{mode === "signup" ? "Create your account" : "Welcome back"}</h2>
-      <label>Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
-      <label>Password<input type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-        minLength={8} required /></label>
-      {error && <p className="error">{error}</p>}
-      <button className="primary" disabled={busy}>{busy ? "..." : mode === "signup" ? "Sign up" : "Log in"}</button>
-      <button type="button" className="link" onClick={() => setMode(mode === "signup" ? "login" : "signup")}>
-        {mode === "signup" ? "Have an account? Log in" : "New here? Sign up"}
-      </button>
-    </form>
+    <>
+      <section className="auth-hero">
+        <h1 className="display">Run the<br />session<span>.</span></h1>
+        <p>A coach in your ear for the mile, the 800, the 100, and the Longhorn Run.</p>
+      </section>
+      <form onSubmit={submit}>
+        <label className="field"><span className="label">Email</span>
+          <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        </label>
+        <label className="field"><span className="label">Password (8+ characters)</span>
+          <input type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"}
+            value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} required />
+        </label>
+        {error && <p className="error">{error}</p>}
+        <button className="btn btn-block" disabled={busy}>{busy ? "..." : mode === "signup" ? "Start training" : "Log in"}</button>
+        <button type="button" className="link" style={{ marginTop: 12 }} onClick={() => setMode(mode === "signup" ? "login" : "signup")}>
+          {mode === "signup" ? "Have an account? Log in" : "New here? Sign up"}
+        </button>
+      </form>
+    </>
   );
 }

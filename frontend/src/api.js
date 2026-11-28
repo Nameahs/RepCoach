@@ -33,3 +33,4 @@ export const generatePlan = (form) => request("POST", "/api/plans", form);
 export const getLatestPlan = (section) => request("GET", `/api/plans/latest?section=${section}`);
 export const logRun = (run) => request("POST", "/api/runs", run);
 export const getRuns = () => request("GET", "/api/runs");
+export const askCoach = (message) => request("POST", "/api/coach", { message });

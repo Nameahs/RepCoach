@@ -1,26 +1,35 @@
-// Small helpers shared by the forms.
+// Small helpers shared by the screens.
 
 export const LONGHORN_RUN_DATE = "2027-04-17";
 
-// Per-section form defaults and copy.
+// Per-section copy and form defaults. Each section gets the same structure, so none reads as the main one.
 export const SECTION_INFO = {
   "5k_mile": {
-    blurb: "Build toward a mile or 5K, including the Longhorn Run.",
+    tab: "5K/Mile",
+    hero: "Mile–5K",
+    sub: "Road and track",
+    blurb: "Aerobic engine and race pace, from the mile to the Longhorn Run.",
     defaultEvent: "5k",
     defaultRaceDate: LONGHORN_RUN_DATE,
-    timeHint: "e.g. 25:30",
+    timeHint: "25:30",
   },
   middle: {
-    blurb: "Track work for the 800 to 1600.",
+    tab: "800–1600",
+    hero: "800–1600",
+    sub: "Middle distance",
+    blurb: "Speed you can hold. Track reps for the 800, 1500, and 1600.",
     defaultEvent: "800",
     defaultRaceDate: "",
-    timeHint: "e.g. 2:15",
+    timeHint: "2:15",
   },
   sprints: {
-    blurb: "Acceleration, top speed, and speed endurance for the 100 to 400.",
+    tab: "Sprints",
+    hero: "100–400",
+    sub: "Sprints",
+    blurb: "Acceleration, top speed, and speed endurance. Quality over volume.",
     defaultEvent: "100",
     defaultRaceDate: "",
-    timeHint: "e.g. 12.8",
+    timeHint: "12.8",
   },
 };
 
@@ -43,9 +52,22 @@ export function formatTime(seconds) {
 
 export const METERS_PER_UNIT = { m: 1, km: 1000, mi: 1609.34 };
 
-// Track distances read best in meters, road distances in km and miles.
+// Track distances read best in meters, road distances in miles.
 export function formatDistance(meters) {
   if (meters == null) return "";
-  if (meters < 1000) return `${meters} m`;
-  return `${(meters / 1000).toFixed(2)} km (${(meters / 1609.34).toFixed(2)} mi)`;
+  if (meters < 1000) return `${meters}m`;
+  return `${(meters / 1609.34).toFixed(2)}mi`;
+}
+
+// localStorage can throw (private mode), so wrap it.
+export function loadPref(key, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : JSON.parse(v);
+  } catch {
+    return fallback;
+  }
+}
+export function savePref(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
 }
