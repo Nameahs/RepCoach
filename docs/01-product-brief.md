@@ -1,4 +1,4 @@
-# Splits: Product Brief
+# RepCoach: Product Brief
 
 Version 0.1 (Phase 1, before research). Everything under Problem and Hypotheses is a guess until interviews say otherwise. No user data exists yet.
 

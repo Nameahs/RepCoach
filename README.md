@@ -1,6 +1,6 @@
-# Splits
+# RepCoach
 
-An AI running coach for short-distance runners, built for UT Austin students training on their own or for the Longhorn Run 5K. Three sections: 5K and mile, middle distance (800 to 1600), and sprints (100 to 400).
+A running coach for short-distance runners, built for UT Austin students who train without a coach. Three equal sections: 5K and mile, middle distance (800 to 1600), and sprints (100 to 400).
 
 Status: Phase 1 of 5 (scaffold + discovery). Full setup and API docs come in Phase 5.
 

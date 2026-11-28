@@ -26,8 +26,8 @@ export default function App() {
   return (
     <main className="app">
       <header>
-        <h1>Splits</h1>
-        <p className="tagline">A weekly training plan for short-distance runners.</p>
+        <h1>RepCoach</h1>
+        <p className="tagline">Running plans for the 5K, mile, track, and sprints.</p>
         {health && <ModeBadges health={health} />}
       </header>
 

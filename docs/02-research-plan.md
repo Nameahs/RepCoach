@@ -1,4 +1,4 @@
-# Splits: Research Plan
+# RepCoach: Research Plan
 
 Goal: test the five hypotheses in `01-product-brief.md` with at least 10 interviews and a short survey before Phase 2 priorities are locked.
 
