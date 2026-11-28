@@ -4,9 +4,11 @@ Version 0.1 (Phase 1, before research). Everything under Problem and Hypotheses 
 
 ## User
 
-**Primary:** UT Austin students who run on their own, either for general fitness or to get ready for the Longhorn Run 5K (Saturday, April 17, 2027; registration opens February 17, 2027).
+UT Austin students (18+) who train without a coach, in three equal segments:
 
-**Secondary:** Texas Running Club members and former high school track athletes (18+) who want structured mile, 800 to 1600, or sprint work without a coach.
+- **5K and mile:** general runners and students preparing for the Longhorn Run 5K (Saturday, April 17, 2027; registration opens February 17, 2027).
+- **Middle distance (800 to 1600):** Texas Running Club members and former high school track athletes doing track work alone.
+- **Sprints (100 to 400):** former high school sprinters and students training for speed.
 
 ## Problem (hypothesis)
 
@@ -44,7 +46,7 @@ Students who train alone pull workouts from social media, generic apps, or what 
 |---|---|---|
 | Strava terms | Strava's API agreement prohibits using API data in AI models, limits display of a user's data to that user, and since June 2026 requires Standard-tier developers to hold a paid Strava subscription. | Strava runs never go to OpenAI; they only feed the rule-based adjuster. Manual logging is a first-class path. Demo mode is the default. Confirm tier and cost before beta. |
 | Injury | A bad plan can cause overuse injuries. | Cap weekly volume increases in code, show a "not medical advice" note, and let users flag pain, which cuts load and suggests seeing a clinician. |
-| Focus | Three sections, but the primary user mostly runs 5K. Equal depth across all three splits a solo builder's time. | Go deepest on 5K and mile. Middle distance and sprints start as simpler templates until research shows demand. |
+| Scope | All three sections get equal depth, which triples planner work for a solo builder. Sprint training is also built differently (speed, rest, and volume of quality reps rather than weekly mileage). | Share one plan engine with a per-section config, so each section is a data file plus a few rules, not a separate system. Recruit equally across segments so no section is designed on guesses. |
 | Timing | Longhorn Run registration opens February 17 and the race is April 17, about 8.5 weeks apart. | Have the beta live by registration day so new registrants get a full plan. |
 | AI output | An LLM can suggest unsafe or nonsensical workouts. | Check AI plans against the same bounds as the rule-based planner; fall back to the rule-based plan if a check fails. |
 | Small sample | 20 beta users makes metrics noisy. | Treat beta numbers as directional and pair them with interviews. |

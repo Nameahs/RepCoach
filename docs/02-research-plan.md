@@ -17,9 +17,11 @@ Goal: test the five hypotheses in `01-product-brief.md` with at least 10 intervi
 
 | Segment | Target | Screener |
 |---|---|---|
-| General / Longhorn Run 5K | 6 | UT student, 18+, runs at least once a week on their own, or plans to run Longhorn Run |
-| Texas Running Club | 3 | Current member |
-| Track (mile, 800 to 1600, or sprints) | 3 | Ran track in high school or trains on a track now without a coach |
+| 5K and mile (incl. Longhorn Run) | 4 | UT student, 18+, runs at least once a week on their own, or plans to run Longhorn Run |
+| Middle distance (800 to 1600) | 4 | Ran 800 to 1600 in high school, or does track work now without a coach (Texas Running Club members count) |
+| Sprints (100 to 400) | 4 | Sprinted in high school, or trains for speed now without a coach |
+
+All screeners: UT student, 18+, no current coach.
 
 Mix in at least 2 people who stopped running in the last year. They explain churn better than active runners.
 
@@ -106,7 +108,7 @@ Add an optional email field for beta invites.
 
 - **Voice on by default in beta** only if at least 4 of 10 interviewees both run intervals with earbuds and describe a real problem knowing when to start, stop, or what pace to hold, and the survey's Q10 average is 3.5 or higher. Otherwise voice ships behind the flag, off by default.
 - **Strava in v1** only if at least half of interviewees already use Strava. Otherwise manual logging is the main path and Strava moves to release 2.
-- **Middle distance and sprints get full planners** only if at least 3 interviewees are track runners who say they lack workouts. Otherwise they stay as simpler templates.
+- **All three sections ship at equal depth.** Research decides what each section's plan emphasizes, not whether it exists. If 3 or more of the 4 interviewees in a segment name the same top pain, that pain drives that section's first feature.
 
 These thresholds are judgment calls, not industry standards. Change them now if they feel wrong, not after you see the data.
 
