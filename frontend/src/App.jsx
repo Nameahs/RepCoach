@@ -33,6 +33,21 @@ export default function App() {
     if (loggedIn) refreshRuns();
   }, [loggedIn]);
 
+  // Desktop app only: tell the local server this window is open, and say bye when it closes,
+  // so RepCoach shuts itself down with no separate "stop" step.
+  useEffect(() => {
+    if (!health?.desktop) return;
+    const ping = () => fetch("/api/ping", { method: "POST" }).catch(() => {});
+    const bye = () => navigator.sendBeacon?.("/api/bye");
+    ping();
+    const timer = setInterval(ping, 10_000);
+    window.addEventListener("pagehide", bye);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("pagehide", bye);
+    };
+  }, [health?.desktop]);
+
   function refreshRuns() {
     getRuns().then((d) => setRuns(d.runs)).catch((err) => err.status === 401 && logout());
   }

@@ -17,7 +17,7 @@ Speech uses the browser's Web Speech API, so no keys are needed. It works in Chr
 
 ## Run locally (no API keys needed)
 
-**Windows:** double-click `start-windows.bat` once. It installs everything, starts both servers minimized, opens http://localhost:5173, and adds **RepCoach** and **Stop RepCoach** shortcuts to your desktop. After that, use the desktop shortcut; if RepCoach is already running, it just opens the app. Needs Node.js and Python installed.
+**Windows app:** double-click `install-windows.bat` once. It builds RepCoach and adds one **RepCoach** icon to your desktop and Start menu. The icon opens RepCoach in its own window (Chrome app mode, so voice works) with no terminals; closing the window stops it. Run the installer again after pulling updates. Needs Node.js, Python, and Chrome. Code: `backend/desktop.py`.
 
 Backend (Python 3.11+):
 ```bash
@@ -48,6 +48,7 @@ backend/
   auth.py           Email signup/login, token check
   plans.py          POST /api/plans, GET /api/plans/latest
   coach.py          POST /api/coach: safety reply, playbook, optional OpenAI
+  desktop.py        One-window Windows app: serves everything on :8765, quits when closed
   runs.py           POST /api/runs, GET /api/runs
   db.py             SQLite schema and connection
   planner/
