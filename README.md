@@ -17,7 +17,7 @@ Speech uses the browser's Web Speech API, so no keys are needed. It works in Chr
 
 ## Run locally (no API keys needed)
 
-**Windows shortcut:** double-click `start-windows.bat`. It installs everything the first time, starts both servers, and opens http://localhost:5173. Needs Node.js and Python installed.
+**Windows:** double-click `start-windows.bat` once. It installs everything, starts both servers minimized, opens http://localhost:5173, and adds **RepCoach** and **Stop RepCoach** shortcuts to your desktop. After that, use the desktop shortcut; if RepCoach is already running, it just opens the app. Needs Node.js and Python installed.
 
 Backend (Python 3.11+):
 ```bash
