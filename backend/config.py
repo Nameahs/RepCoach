@@ -14,7 +14,9 @@ load_dotenv()
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-me")
+    DATABASE_PATH = os.getenv("DATABASE_PATH", "repcoach.db")
     OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+    OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
     STRAVA_CLIENT_ID = os.getenv("STRAVA_CLIENT_ID", "")
     STRAVA_CLIENT_SECRET = os.getenv("STRAVA_CLIENT_SECRET", "")
     # Comma-separated list of frontend origins allowed to call the API.

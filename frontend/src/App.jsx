@@ -1,17 +1,14 @@
 import { useEffect, useState } from "react";
-import { getHealth, getSections } from "./api.js";
-
-// Short copy for each tab. Phase 2 replaces the placeholder with a real plan.
-const TAB_COPY = {
-  "5k_mile": "Build toward a mile or 5K, including the Longhorn Run.",
-  middle: "Track work for the 800 to 1600.",
-  sprints: "Speed, acceleration, and speed endurance for the 100 to 400.",
-};
+import { getHealth, getRuns, getSections, getToken, setToken } from "./api.js";
+import AuthForm from "./components/AuthForm.jsx";
+import SectionPanel from "./components/SectionPanel.jsx";
 
 export default function App() {
   const [health, setHealth] = useState(null);
   const [sections, setSections] = useState([]);
   const [active, setActive] = useState("5k_mile");
+  const [loggedIn, setLoggedIn] = useState(Boolean(getToken()));
+  const [runs, setRuns] = useState([]);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -23,10 +20,27 @@ export default function App() {
       .catch(() => setError("Can't reach the API. Is the Flask server running on port 5000?"));
   }, []);
 
+  useEffect(() => {
+    if (loggedIn) refreshRuns();
+  }, [loggedIn]);
+
+  function refreshRuns() {
+    getRuns().then((d) => setRuns(d.runs)).catch((err) => err.status === 401 && logout());
+  }
+
+  function logout() {
+    setToken(null);
+    setLoggedIn(false);
+    setRuns([]);
+  }
+
   return (
     <main className="app">
       <header>
-        <h1>RepCoach</h1>
+        <div className="title-row">
+          <h1>RepCoach</h1>
+          {loggedIn && <button className="link" onClick={logout}>Log out</button>}
+        </div>
         <p className="tagline">Running plans for the 5K, mile, track, and sprints.</p>
         {health && <ModeBadges health={health} />}
       </header>
@@ -34,26 +48,22 @@ export default function App() {
       {error && <p className="error">{error}</p>}
       {!error && !health && <p className="muted">Loading...</p>}
 
-      {sections.length > 0 && (
+      {health && !loggedIn && (
+        <AuthForm onAuthed={(token) => { setToken(token); setLoggedIn(true); }} />
+      )}
+
+      {loggedIn && sections.length > 0 && (
         <>
           <nav className="tabs" role="tablist">
             {sections.map((s) => (
-              <button
-                key={s.id}
-                role="tab"
-                aria-selected={active === s.id}
-                className={active === s.id ? "tab active" : "tab"}
-                onClick={() => setActive(s.id)}
-              >
+              <button key={s.id} role="tab" aria-selected={active === s.id}
+                className={active === s.id ? "tab active" : "tab"} onClick={() => setActive(s.id)}>
                 {s.name}
               </button>
             ))}
           </nav>
-          <section className="panel">
-            <p>{TAB_COPY[active]}</p>
-            <p className="muted">Events: {sections.find((s) => s.id === active).events.join(", ")}</p>
-            <p className="muted">Plan generator coming in Phase 2.</p>
-          </section>
+          <SectionPanel key={active} section={sections.find((s) => s.id === active)}
+            runs={runs} onRunsChanged={refreshRuns} onAuthError={logout} />
         </>
       )}
     </main>
@@ -68,7 +78,7 @@ function ModeBadges({ health }) {
         Planner: {health.planner_mode === "openai" ? "AI" : "Rule-based (no OpenAI key)"}
       </span>
       <span className={health.strava_mode === "demo" ? "badge demo" : "badge"}>
-        Runs: {health.strava_mode === "demo" ? "DEMO DATA" : "Strava"}
+        Strava: {health.strava_mode === "demo" ? "DEMO MODE" : "Connected"}
       </span>
     </div>
   );

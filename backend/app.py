@@ -2,20 +2,23 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
 
+from auth import auth_bp
 from config import Config, planner_mode, strava_mode
-
-# The three training sections. Phase 2 adds a plan generator for each.
-SECTIONS = [
-    {"id": "5k_mile", "name": "5K and Mile", "events": ["mile", "5k"]},
-    {"id": "middle", "name": "Middle Distance", "events": ["800", "1500", "1600"]},
-    {"id": "sprints", "name": "Sprints", "events": ["100", "200", "400"]},
-]
+from db import init_db
+from planner.sections import SECTIONS
+from plans import plans_bp
+from runs import runs_bp
 
 
 def create_app(config_object=Config):
     app = Flask(__name__)
     app.config.from_object(config_object)
     CORS(app, origins=app.config["CORS_ORIGINS"])
+    init_db(app)
+
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(plans_bp, url_prefix="/api/plans")
+    app.register_blueprint(runs_bp, url_prefix="/api/runs")
 
     @app.get("/api/health")
     def health():
@@ -29,7 +32,10 @@ def create_app(config_object=Config):
 
     @app.get("/api/sections")
     def sections():
-        return jsonify(sections=SECTIONS)
+        return jsonify(sections=[
+            {"id": sid, "name": s["name"], "events": list(s["events"])}
+            for sid, s in SECTIONS.items()
+        ])
 
     return app
 
