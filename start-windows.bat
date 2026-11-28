@@ -59,7 +59,7 @@ rem Adds "RepCoach" and "Stop RepCoach" shortcuts to the desktop (OneDrive deskt
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$d=[Environment]::GetFolderPath('Desktop'); $w=New-Object -ComObject WScript.Shell;" ^
   "if(-not (Test-Path (Join-Path $d 'RepCoach.lnk'))){" ^
-  " $s=$w.CreateShortcut((Join-Path $d 'RepCoach.lnk')); $s.TargetPath='%~dp0start-windows.bat'; $s.WorkingDirectory='%~dp0'; $s.IconLocation='%~dp0assets\repcoach.ico'; $s.WindowStyle=7; $s.Description='Start RepCoach'; $s.Save();" ^
+  " $s=$w.CreateShortcut((Join-Path $d 'RepCoach.lnk')); $s.TargetPath='%~dp0start-windows.bat'; $s.WorkingDirectory='%~dp0'; $s.IconLocation='%~dp0assets\repcoach.ico'; $s.WindowStyle=1; $s.Description='Start RepCoach'; $s.Save();" ^
   " $t=$w.CreateShortcut((Join-Path $d 'Stop RepCoach.lnk')); $t.TargetPath='%~dp0stop-windows.bat'; $t.WorkingDirectory='%~dp0'; $t.IconLocation='%SystemRoot%\System32\shell32.dll,131'; $t.WindowStyle=7; $t.Save();" ^
   " Write-Host 'Added RepCoach shortcuts to your desktop.' }"
 exit /b 0
